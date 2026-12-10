@@ -19,6 +19,7 @@
     }
     host.style.position = 'relative'; host.appendChild(box); setTimeout(() => box.remove(), 3600);
   };
+  window.PI = {shuffle, esc, store, say, burst};
 
   /* ---------- MEMORIA ---------- */
   const LEVELS = {

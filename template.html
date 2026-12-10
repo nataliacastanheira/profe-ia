@@ -24,7 +24,7 @@
   <a class="logo" href="#inicio" aria-label="PROFE.IA, início">PROFE<span>.IA</span></a>
   <input type="checkbox" id="menu"><label for="menu" class="burger" aria-label="Abrir ou fechar o menu"><i></i><i></i><i></i></label>
   <nav aria-label="Seções">
-    <a href="#formacao">Formação</a><a href="#guias">Guías</a><a href="#practica" class="hot">Jogo e quiz</a><a href="#prompts">Prompts</a><a href="#etica">Ética</a>
+    <a href="#formacao">Formação</a><a href="#guias">Guías</a><a href="#practica" class="hot">Jogos</a><a href="#diccionario">Dicionário RAE</a><a href="#prompts">Prompts</a><a href="#etica">Ética</a>
     <a class="cta" href="{{FOLDER}}" target="_blank" rel="noopener">Todos os arquivos</a>
   </nav>
 </header>
@@ -55,7 +55,7 @@
   </div>
   <div class="wrap">
     <ul class="stats">
-      <li><b data-count="16">16</b>e-books em PDF</li><li><b data-count="7">7</b>guias didáticas</li><li><b data-count="30" data-plus>30+</b>prompts comentados</li><li><b data-count="2">2</b>jogos de espanhol</li>
+      <li><b data-count="16">16</b>e-books em PDF</li><li><b data-count="7">7</b>guias didáticas</li><li><b data-count="30" data-plus>30+</b>prompts comentados</li><li><b data-count="6">6</b>jogos de espanhol</li>
     </ul>
   </div>
   <div class="marquee" aria-hidden="true"><div lang="es"><span>alegría</span><span>nostalgia</span><span>vergüenza</span><span>orgullo</span><span>ilusión</span><span>alivio</span><span>cariño</span><span>rabia</span><span>sorpresa</span><span>calma</span><span>miedo</span><span>ternura</span><span>alegría</span><span>nostalgia</span><span>vergüenza</span><span>orgullo</span><span>ilusión</span><span>alivio</span><span>cariño</span><span>rabia</span><span>sorpresa</span><span>calma</span><span>miedo</span><span>ternura</span></div></div>
@@ -67,7 +67,7 @@
     <div class="doors">
       <a class="door reveal" href="#formacao" style="--c:#1F6B7A;--d:0ms"><span class="ico">📚</span><b>Sou professor(a)</b><p>Comece pela formação: IA, curadoria, Gemini Notebook e prompts, passo a passo.</p><i>Ver a formação →</i></a>
       <a class="door reveal" href="#guias" style="--c:#C8462C;--d:90ms"><span class="ico">🗺️</span><b>Quero uma atividade</b><p>Sete guias completas com caderno do professor e fontes prontas para a aula.</p><i>Ver as guías →</i></a>
-      <a class="door reveal" href="#practica" style="--c:#7A3E8E;--d:180ms"><span class="ico">🎲</span><b>Sou estudante</b><p>Treine as emoções e os verbos em espanhol com o jogo da memória e o quiz.</p><i>Jogar agora →</i></a>
+      <a class="door reveal" href="#practica" style="--c:#7A3E8E;--d:180ms"><span class="ico">🎲</span><b>Sou estudante</b><p>Seis jogos para treinar emoções, verbos e expressões, e o dicionário da RAE a um clique.</p><i>Jogar agora →</i></a>
     </div>
   </div>
 </section>
@@ -135,15 +135,40 @@
     <div class="head center reveal">
       <span class="eyebrow">Para estudantes · A2–B1</span>
       <h2 lang="es">¡A jugar <em>y a practicar!</em></h2>
-      <p class="intro">Dois jogos para treinar o vocabulário das emoções e os verbos em espanhol. Funcionam no celular, não pedem cadastro e podem ser projetados na sala.</p>
+      <p class="intro">Seis jogos para treinar as emoções, os verbos e as expressões do espanhol, fugindo do portunhol e dos falsos amigos. Funcionam no celular, não pedem cadastro e podem ser projetados na sala.</p>
     </div>
     <div class="tabs reveal" role="tablist" aria-label="Escolha o jogo">
-      <button role="tab" id="t-mem" aria-controls="p-mem" aria-selected="true">🃏 <span>Memoria de las emociones</span></button>
-      <button role="tab" id="t-quiz" aria-controls="p-quiz" aria-selected="false" tabindex="-1">❓ <span>Quiz: verbos y emociones</span></button>
+      <button role="tab" id="t-lab" aria-controls="p-lab" aria-selected="true"><em>👾</em><span>Laberinto</span><small>coma as palavras certas</small></button>
+      <button role="tab" id="t-bub" aria-controls="p-bub" aria-selected="false" tabindex="-1"><em>🫧</em><span>Burbujas</span><small>estoure as certas</small></button>
+      <button role="tab" id="t-cw" aria-controls="p-cw" aria-selected="false" tabindex="-1"><em>✏️</em><span>Crucigrama</span><small>palavras cruzadas</small></button>
+      <button role="tab" id="t-ex" aria-controls="p-ex" aria-selected="false" tabindex="-1"><em>🔗</em><span>Expresiones</span><small>espanhol ↔ português</small></button>
+      <button role="tab" id="t-mem" aria-controls="p-mem" aria-selected="false" tabindex="-1"><em>🃏</em><span>Memoria</span><small>jogo da memória</small></button>
+      <button role="tab" id="t-quiz" aria-controls="p-quiz" aria-selected="false" tabindex="-1"><em>❓</em><span>Quiz</span><small>verbos e emoções</small></button>
     </div>
-    <div class="panel" id="p-mem" role="tabpanel" aria-labelledby="t-mem"><div id="memoria" lang="es"></div></div>
+    <div class="panel" id="p-lab" role="tabpanel" aria-labelledby="t-lab"><div id="laberinto" lang="es"></div></div>
+    <div class="panel" id="p-bub" role="tabpanel" aria-labelledby="t-bub" hidden><div id="burbujas" lang="es"></div></div>
+    <div class="panel" id="p-cw" role="tabpanel" aria-labelledby="t-cw" hidden><div id="crucigrama" lang="es"></div></div>
+    <div class="panel" id="p-ex" role="tabpanel" aria-labelledby="t-ex" hidden><div id="expresiones"></div></div>
+    <div class="panel" id="p-mem" role="tabpanel" aria-labelledby="t-mem" hidden><div id="memoria" lang="es"></div></div>
     <div class="panel" id="p-quiz" role="tabpanel" aria-labelledby="t-quiz" hidden><div id="quiz"></div></div>
-    <p class="small center">Professor(a): use o jogo como aquecimento de 10 minutos e o quiz como revisão em duplas. A pontuação fica só no aparelho do estudante.</p>
+    <p class="small center">Professor(a): use um jogo como aquecimento de 10 minutos e o quiz ou o crucigrama como revisão em duplas. Mais de 170 palavras, 30 expressões e 44 perguntas. A pontuação fica só no aparelho do estudante.</p>
+  </div>
+</section>
+
+<section id="diccionario" class="rae">
+  <div class="wrap two">
+    <div class="reveal">
+      <span class="eyebrow">Dicionário · Real Academia Española</span>
+      <h2>Na dúvida, <em lang="es">¡al diccionario!</em></h2>
+      <p>Antes de confiar na IA, confira a palavra no <b>Diccionario de la lengua española (DLE)</b>, da Real Academia Española e da Associação de Academias da Língua Espanhola (ASALE). Digite a palavra e a busca abre direto no site oficial.</p>
+      <form id="rae-form" class="rae-form" role="search" lang="es"><label for="rae-q" class="sr">Palavra para buscar no dicionário da RAE</label><input id="rae-q" type="search" placeholder="Escribe una palabra…" autocomplete="off" spellcheck="false"><button class="btn big" type="submit">Buscar na RAE ↗</button></form>
+      <p class="small">Experimente: <a data-rae="añoranza" href="https://dle.rae.es/" target="_blank" rel="noopener">añoranza</a> · <a data-rae="extrañar" href="https://dle.rae.es/" target="_blank" rel="noopener">extrañar</a> · <a data-rae="embarazada" href="https://dle.rae.es/" target="_blank" rel="noopener">embarazada</a> · <a data-rae="morriña" href="https://dle.rae.es/" target="_blank" rel="noopener">morriña</a> · <a data-rae="enojo" href="https://dle.rae.es/" target="_blank" rel="noopener">enojo</a></p>
+    </div>
+    <div class="rae-links">
+      <a class="rae-card reveal" href="https://dle.rae.es/" target="_blank" rel="noopener" style="--d:0ms"><span class="ci">📖</span><b lang="es">Diccionario de la lengua española</b><p>Significados, etimologia, conjugação de verbos e marcas de uso regional.</p><i>dle.rae.es ↗</i></a>
+      <a class="rae-card reveal" href="https://www.rae.es/dpd/" target="_blank" rel="noopener" style="--d:80ms"><span class="ci">❔</span><b lang="es">Diccionario panhispánico de dudas</b><p>Dúvidas de ortografia, gramática e uso: tildes, preposições, plurais.</p><i>rae.es/dpd ↗</i></a>
+      <a class="rae-card reveal" href="https://www.asale.org/damer/" target="_blank" rel="noopener" style="--d:160ms"><span class="ci">🌎</span><b lang="es">Diccionario de americanismos</b><p>Palavras e sentidos próprios dos países hispano-americanos.</p><i>asale.org/damer ↗</i></a>
+    </div>
   </div>
 </section>
 
@@ -191,6 +216,8 @@
 </footer>
 <a class="totop" href="#inicio" aria-label="Voltar ao topo">↑</a>
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/palavras.js" defer></script>
 <script src="assets/js/jogos.js" defer></script>
+<script src="assets/js/jogos2.js" defer></script>
 </body>
 </html>
