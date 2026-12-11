@@ -48,6 +48,23 @@ document.documentElement.classList.add('js');
     else { const r = document.createRange(); r.selectNodeContents(b.closest('.prompt').querySelector('pre')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand('copy'); ok(); }
   }));
 
+  // acessibilidade
+  const A = (() => { try { return JSON.parse(localStorage.getItem('profeia.a11y') || '{}'); } catch (e) { return {}; } })();
+  const H = document.documentElement, ab = document.querySelector('.a11y-btn'), ap = document.getElementById('a11y');
+  const applyA = () => { H.classList.remove('fs-1', 'fs1', 'fs2', 'fs3'); if (A.fs) H.classList.add('fs' + A.fs); ['hc', 'rm', 'sp', 'ul'].forEach(k => H.classList.toggle(k, !!A[k])); try { localStorage.setItem('profeia.a11y', JSON.stringify(A)); } catch (e) {} };
+  if (ab && ap) {
+    ab.onclick = () => { const o = ap.hidden; ap.hidden = !o; ab.setAttribute('aria-expanded', o); };
+    ap.querySelectorAll('[data-a]').forEach(el => {
+      const k = el.dataset.a;
+      if (el.type === 'checkbox') { el.checked = !!A[k]; el.onchange = () => { A[k] = el.checked; applyA(); }; }
+      else el.onclick = () => { const v = A.fs || 0; A.fs = k === 'fs0' ? 0 : Math.max(-1, Math.min(3, v + (k === 'fs+' ? 1 : -1))); applyA(); };
+    });
+    document.addEventListener('click', e => { if (!ap.hidden && !ap.contains(e.target) && e.target !== ab && !ab.contains(e.target)) { ap.hidden = true; ab.setAttribute('aria-expanded', false); } });
+  }
+  // copiar referência e data de hoje
+  document.querySelectorAll('.today').forEach(el => el.textContent = new Date().toLocaleDateString('pt-BR', {day: 'numeric', month: 'short', year: 'numeric'}).replace(/ de /g, ' ').replace('.', '.'));
+  document.querySelectorAll('[data-copy]').forEach(b => b.onclick = () => { const t = document.querySelector(b.dataset.copy).innerText.replace(/^ABNT \(NBR 6023\):\s*/, ''); navigator.clipboard?.writeText(t); b.textContent = '✅ Copiado'; setTimeout(() => b.textContent = '📋 Copiar referência', 1600); });
+
   // abas dos jogos
   const tabs = [...document.querySelectorAll('[role=tab]')];
   const pick = t => {

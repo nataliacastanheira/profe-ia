@@ -4,29 +4,41 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PROFE.IA · Espanhol, emoções e Inteligência Artificial</title>
-<meta name="description" content="Repositório educacional aberto com guias didáticas, cadernos do professor, manuais, prompts, jogo e quiz para ensinar e aprender espanhol com Inteligência Artificial, cuidado emocional e interculturalidade.">
+<meta name="description" content="Repositório educacional aberto com guias didáticas, cadernos do professor, manuais, prompts e jogos para ensinar e aprender espanhol com Inteligência Artificial, cuidado emocional e interculturalidade.">
 <meta name="theme-color" content="#1B1714">
 <meta property="og:type" content="website">
 <meta property="og:title" content="PROFE.IA · Espanhol, emoções e Inteligência Artificial">
-<meta property="og:description" content="E-books, guias didáticas, prompts, jogo e quiz para o ensino de espanhol com IA. Recurso educacional aberto, CC BY-NC-SA 4.0.">
+<meta property="og:description" content="Repositório educacional aberto com guias didáticas, cadernos do professor, manuais, prompts e jogos para ensinar e aprender espanhol com Inteligência Artificial, cuidado emocional e interculturalidade.">
 <meta property="og:url" content="https://nataliacastanheira.github.io/profe-ia/">
 <meta property="og:image" content="https://nataliacastanheira.github.io/profe-ia/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231B1714'/><text x='32' y='45' font-size='36' text-anchor='middle' fill='%23F2B84B' font-family='Georgia' font-weight='700'>P</text></svg>">
 <link rel="preload" href="assets/fonts/fraunces-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
+<script>try{var a=JSON.parse(localStorage.getItem("profeia.a11y")||"{}");for(var k in a)if(a[k])document.documentElement.classList.add(k==="fs"?"fs"+a[k]:k)}catch(e){}</script>
 </head>
-<body>
+<body class="p-index">
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <div class="progress" aria-hidden="true"><i></i></div>
-
 <header class="top">
   <a class="logo" href="#inicio" aria-label="PROFE.IA, início">PROFE<span>.IA</span></a>
-  <input type="checkbox" id="menu"><label for="menu" class="burger" aria-label="Abrir ou fechar o menu"><i></i><i></i><i></i></label>
+  <div class="tools">
+    <button type="button" class="a11y-btn" aria-expanded="false" aria-controls="a11y" title="Acessibilidade"><span aria-hidden="true">Aa</span><span class="sr">Opções de acessibilidade</span></button>
+    <input type="checkbox" id="menu"><label for="menu" class="burger" aria-label="Abrir ou fechar o menu"><i></i><i></i><i></i></label>
+  </div>
   <nav aria-label="Seções">
-    <a href="#formacao">Formação</a><a href="#guias">Guías</a><a href="#practica" class="hot">Jogos</a><a href="#diccionario">Dicionário RAE</a><a href="#prompts">Prompts</a><a href="#etica">Ética</a>
-    <a class="cta" href="https://drive.google.com/drive/folders/1At2DteMv5jVVoZ25DNa1KMoLh5Bi5VPU?usp=sharing" target="_blank" rel="noopener">Todos os arquivos</a>
+    <a href="#formacao">Formação</a><a href="#guias">Guías</a><a href="#practica">Jogos</a><a href="laboratorio.html" class="hot">Laboratório</a><a href="#diccionario">RAE</a><a href="fundamentos.html">Fundamentos</a><a href="uso-de-ia.html">Uso de IA</a>
+    <a class="cta" href="https://drive.google.com/drive/folders/1At2DteMv5jVVoZ25DNa1KMoLh5Bi5VPU?usp=sharing" target="_blank" rel="noopener">Arquivos</a>
   </nav>
+  <div class="a11y" id="a11y" hidden>
+    <b>Acessibilidade</b>
+    <div class="row"><button type="button" data-a="fs-" aria-label="Diminuir letra">A−</button><button type="button" data-a="fs0">A</button><button type="button" data-a="fs+" aria-label="Aumentar letra">A+</button></div>
+    <label class="check"><input type="checkbox" data-a="hc"> Alto contraste</label>
+    <label class="check"><input type="checkbox" data-a="rm"> Reduzir animações</label>
+    <label class="check"><input type="checkbox" data-a="sp"> Mais espaço entre letras e linhas</label>
+    <label class="check"><input type="checkbox" data-a="ul"> Sublinhar links</label>
+    <p class="small">Tradução para Libras: botão azul do VLibras, à direita da tela.</p>
+  </div>
 </header>
 
 <main id="conteudo">
@@ -182,6 +194,21 @@
   </div>
 </section>
 
+<section id="lab" class="labteaser">
+  <div class="wrap">
+    <div class="head reveal"><div><span class="eyebrow">Laboratório · novo</span><h2>Sentir, falar, definir <em>e partilhar</em></h2></div>
+      <p class="intro">Ferramentas para usar em aula: acolher as emoções da turma, ler em voz alta sem medo, criar o emocionario coletivo, comparar definições e ouvir o espanhol de muitos países.</p></div>
+    <div class="labcards">
+      <a class="labcard reveal" href="laboratorio.html#t-termometro" style="--c:#E0A23A"><span>🌡️</span><b lang="es">Termómetro de emociones</b><p>Como chego e como saio da aula, em um cartão para o mural.</p></a>
+      <a class="labcard reveal" href="laboratorio.html#t-grabadora" style="--c:#C8462C"><span>🎙️</span><b lang="es">Lectura guiada y grabadora segura</b><p>Ler, ouvir o modelo e gravar quantas vezes quiser, com termo de consentimento.</p></a>
+      <a class="labcard reveal" href="laboratorio.html#t-emocionario" style="--c:#7A3E8E"><span>📖</span><b lang="es">Mi emocionario</b><p>O verbete da turma vira cartão para o Classroom.</p></a>
+      <a class="labcard reveal" href="laboratorio.html#t-define" style="--c:#9B1C2E"><span>🔍</span><b lang="es">Define con tus palabras</b><p>A minha definição, a da RAE e a da IA, lado a lado.</p></a>
+      <a class="labcard reveal" href="laboratorio.html#t-voces" style="--c:#1F6B7A"><span>🌎</span><b lang="es">Un idioma, muchas voces</b><p>Relatos de oito países com transcrição, glossário e perguntas.</p></a>
+      <a class="labcard reveal" href="laboratorio.html#t-mapa" style="--c:#2E7356"><span>🗺️</span><b lang="es">Mapa de las emociones</b><p>Vergüenza, pena, chévere, fome: o que muda de um país para outro.</p></a>
+    </div>
+  </div>
+</section>
+
 <section id="diccionario" class="rae">
   <div class="wrap two">
     <div class="reveal">
@@ -245,11 +272,15 @@ LÍMITES: No pongas nota. No reescribas el texto.</pre></div><div class="prompt 
 
 <footer>
   <div class="wrap two">
-    <div><a class="logo" href="#inicio">PROFE<span>.IA</span></a><p class="motto">Quem escreve <em>é o estudante.</em></p></div>
-    <div class="credits"><p><b>Natália Castanheira Arita</b><br>Orientação: Profa. Dra. Arelis Felipe Ortigoza Guidotti</p><p>Mestrado Profissional em Letras Estrangeiras Modernas (MEPLEM)<br>Universidade Estadual de Londrina · 2026</p><p>Licença CC BY-NC-SA 4.0</p></div>
+    <div><a class="logo" href="index.html">PROFE<span>.IA</span></a><p class="motto">Quem escreve <em>é o estudante.</em></p>
+      <p class="fl"><a href="fundamentos.html">Fundamentos</a> · <a href="fundamentos.html#citar">Como citar</a> · <a href="uso-de-ia.html">Declaração de uso de IA</a> · <a href="index.html#etica">Ética e licença</a></p></div>
+    <div class="credits"><p><b>Natália Castanheira Arita</b><br>Orientação: Profa. Dra. Arelis Felipe Ortigoza Guidotti</p><p>Mestrado Profissional em Letras Estrangeiras Modernas (MEPLEM)<br>Universidade Estadual de Londrina · 2026</p><p>Licença CC BY-NC-SA 4.0 · Produzido com auxílio de ferramentas de IA (<a href="uso-de-ia.html">ver declaração</a>)</p></div>
   </div>
 </footer>
-<a class="totop" href="#inicio" aria-label="Voltar ao topo">↑</a>
+<a class="totop" href="#conteudo" aria-label="Voltar ao topo">↑</a>
+<div vw class="enabled"><div vw-access-button class="active"></div><div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div></div>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js" defer></script>
+<script>addEventListener('load',function(){try{new window.VLibras.Widget('https://vlibras.gov.br/app')}catch(e){}});</script>
 <script src="assets/js/main.js" defer></script>
 <script src="assets/js/palavras.js" defer></script>
 <script src="assets/js/jogos.js" defer></script>

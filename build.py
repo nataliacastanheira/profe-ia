@@ -47,8 +47,67 @@ acts = "".join(f'''<article class="act reveal" style="--c:{c}">
 
 prom = "".join(f'''<div class="prompt reveal"><div class="ph"><span class="who">{e(w)}</span><span class="what">{e(l)}</span><button class="copy" type="button" aria-label="Copiar o prompt {e(l)}">Copiar</button></div><pre lang="es">{e(x)}</pre></div>''' for w, l, x in PROMPTS)
 
-page = open("template.html").read()
-page = (page.replace("{{VOLS}}", vols).replace("{{PUB}}", pub).replace("{{ACTS}}", acts)
-        .replace("{{PROMPTS}}", prom).replace("{{FOLDER}}", FOLDER).replace("{{VOL4}}", d(VOLS[3][5])))
-open("index.html", "w").write(page)
-print("ok", len(page))
+
+SITE = "https://nataliacastanheira.github.io/profe-ia/"
+NAV = [("formacao", "Formação", None), ("guias", "Guías", None), ("practica", "Jogos", None), ("lab", "Laboratório", "laboratorio.html"),
+       ("diccionario", "RAE", None), ("fund", "Fundamentos", "fundamentos.html"), ("ia", "Uso de IA", "uso-de-ia.html")]
+
+def header(cur):
+    links = []
+    for k, label, href in NAV:
+        if href: url = href
+        else: url = f"#{k}" if cur == "index" else f"index.html#{k}"
+        cls = ' class="on"' if href and href.startswith(cur) else (' class="hot"' if k == "lab" and cur != "laboratorio" else "")
+        links.append(f'<a href="{url}"{cls}>{label}</a>')
+    home = "#inicio" if cur == "index" else "index.html"
+    return f"""<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<div class="progress" aria-hidden="true"><i></i></div>
+<header class="top">
+  <a class="logo" href="{home}" aria-label="PROFE.IA, início">PROFE<span>.IA</span></a>
+  <div class="tools">
+    <button type="button" class="a11y-btn" aria-expanded="false" aria-controls="a11y" title="Acessibilidade"><span aria-hidden="true">Aa</span><span class="sr">Opções de acessibilidade</span></button>
+    <input type="checkbox" id="menu"><label for="menu" class="burger" aria-label="Abrir ou fechar o menu"><i></i><i></i><i></i></label>
+  </div>
+  <nav aria-label="Seções">
+    {''.join(links)}
+    <a class="cta" href="{FOLDER}" target="_blank" rel="noopener">Arquivos</a>
+  </nav>
+  <div class="a11y" id="a11y" hidden>
+    <b>Acessibilidade</b>
+    <div class="row"><button type="button" data-a="fs-" aria-label="Diminuir letra">A−</button><button type="button" data-a="fs0">A</button><button type="button" data-a="fs+" aria-label="Aumentar letra">A+</button></div>
+    <label class="check"><input type="checkbox" data-a="hc"> Alto contraste</label>
+    <label class="check"><input type="checkbox" data-a="rm"> Reduzir animações</label>
+    <label class="check"><input type="checkbox" data-a="sp"> Mais espaço entre letras e linhas</label>
+    <label class="check"><input type="checkbox" data-a="ul"> Sublinhar links</label>
+    <p class="small">Tradução para Libras: botão azul do VLibras, à direita da tela.</p>
+  </div>
+</header>"""
+
+FOOTER = f"""<footer>
+  <div class="wrap two">
+    <div><a class="logo" href="index.html">PROFE<span>.IA</span></a><p class="motto">Quem escreve <em>é o estudante.</em></p>
+      <p class="fl"><a href="fundamentos.html">Fundamentos</a> · <a href="fundamentos.html#citar">Como citar</a> · <a href="uso-de-ia.html">Declaração de uso de IA</a> · <a href="index.html#etica">Ética e licença</a></p></div>
+    <div class="credits"><p><b>Natália Castanheira Arita</b><br>Orientação: Profa. Dra. Arelis Felipe Ortigoza Guidotti</p><p>Mestrado Profissional em Letras Estrangeiras Modernas (MEPLEM)<br>Universidade Estadual de Londrina · 2026</p><p>Licença CC BY-NC-SA 4.0 · Produzido com auxílio de ferramentas de IA (<a href="uso-de-ia.html">ver declaração</a>)</p></div>
+  </div>
+</footer>
+<a class="totop" href="#conteudo" aria-label="Voltar ao topo">↑</a>
+<div vw class="enabled"><div vw-access-button class="active"></div><div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div></div>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js" defer></script>
+<script>addEventListener('load',function(){{try{{new window.VLibras.Widget('https://vlibras.gov.br/app')}}catch(e){{}}}});</script>"""
+
+HEAD = open("partials/head.html").read()
+PAGES = [
+  ("index", "index.html", "PROFE.IA · Espanhol, emoções e Inteligência Artificial", "Repositório educacional aberto com guias didáticas, cadernos do professor, manuais, prompts e jogos para ensinar e aprender espanhol com Inteligência Artificial, cuidado emocional e interculturalidade.", ["palavras.js", "jogos.js", "jogos2.js"]),
+  ("laboratorio", "laboratorio.html", "Laboratório · PROFE.IA", "Termómetro de emociones, lectura guiada y grabadora segura, mi emocionario, define con tus palabras, un idioma muchas voces y el mapa de las emociones.", ["voces.js", "mapa-geo.js", "mapa.js", "lab.js"]),
+  ("fundamentos", "fundamentos.html", "Fundamentos · PROFE.IA", "Os fundamentos teóricos do PROFE.IA: filtro afetivo, emoções relacionais e tradução, ligados a cada guia, jogo e atividade.", []),
+  ("uso-de-ia", "uso-de-ia.html", "Declaração de uso de IA · PROFE.IA", "Como ferramentas de Inteligência Artificial foram usadas na produção do PROFE.IA.", []),
+]
+for cur, out, title, desc, js in PAGES:
+    body = open(f"tpl_{cur}.html").read()
+    body = (body.replace("{{VOLS}}", vols).replace("{{PUB}}", pub).replace("{{ACTS}}", acts)
+            .replace("{{PROMPTS}}", prom).replace("{{FOLDER}}", FOLDER).replace("{{VOL4}}", d(VOLS[3][5])))
+    head = HEAD.replace("{{TITLE}}", title).replace("{{DESC}}", desc).replace("{{URL}}", SITE + ("" if out == "index.html" else out))
+    scripts = '<script src="assets/js/main.js" defer></script>\n' + "".join(f'<script src="assets/js/{j}" defer></script>\n' for j in js)
+    html_ = f"{head}\n<body class=\"p-{cur}\">\n{header(cur)}\n{body}\n{FOOTER}\n{scripts}</body>\n</html>\n"
+    open(out, "w").write(html_)
+    print("ok", out, len(html_))
