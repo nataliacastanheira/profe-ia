@@ -756,3 +756,9 @@ html.ul a{text-decoration:underline!important}
 .muted{color:var(--muted)}
 html.rm .msg,html.rm .qr button,html.rm .gl-list li,html.rm .ph-pop{animation:none}
 @media (max-width:860px){.chat-ui{grid-template-columns:1fr}.phone{height:560px;max-height:75vh;border-width:6px;border-radius:22px}}
+
+/* PWA */
+.pwa-dlg{border:0;border-radius:22px;padding:26px 26px 20px;max-width:420px;width:calc(100% - 32px);box-shadow:var(--shadow2);font-family:"Source Sans",sans-serif}
+.pwa-dlg::backdrop{background:rgba(27,23,20,.55)}
+.pwa-dlg img{border-radius:16px;display:block}.pwa-dlg h3{margin:12px 0 8px;font-family:Fraunces,serif}
+.pwa-dlg ol{padding-left:20px;margin:4px 0 12px}.pwa-dlg [hidden]{display:none}

@@ -86,12 +86,13 @@ def header(cur):
 FOOTER = f"""<footer>
   <div class="wrap two">
     <div><a class="logo" href="index.html">PROFE<span>.IA</span></a><p class="motto">Quem escreve <em>é o estudante.</em></p>
-      <p class="fl"><a href="fundamentos.html">Fundamentos</a> · <a href="fundamentos.html#citar">Como citar</a> · <a href="uso-de-ia.html">Declaração de uso de IA</a> · <a href="index.html#etica">Ética e licença</a></p></div>
+      <p class="fl"><a href="fundamentos.html">Fundamentos</a> · <a href="fundamentos.html#citar">Como citar</a> · <a href="uso-de-ia.html">Declaração de uso de IA</a> · <a href="index.html#etica">Ética e licença</a> · <a href="#instalar" data-install>📲 Instalar o app</a></p></div>
     <div class="credits"><p><b>Natália Castanheira Arita</b><br>Orientação: Profa. Dra. Arelis Felipe Ortigoza Guidotti</p><p>Mestrado Profissional em Letras Estrangeiras Modernas (MEPLEM)<br>Universidade Estadual de Londrina · 2026</p><p>Licença CC BY-NC-SA 4.0 · Produzido com auxílio de ferramentas de IA (<a href="uso-de-ia.html">ver declaração</a>)</p></div>
   </div>
 </footer>
 <a class="totop" href="#conteudo" aria-label="Voltar ao topo">↑</a>
 <div vw class="enabled"><div vw-access-button class="active"></div><div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div></div>
+<script src="assets/js/pwa.js" defer></script>
 <script src="https://vlibras.gov.br/app/vlibras-plugin.js" defer></script>
 <script>addEventListener('load',function(){{try{{new window.VLibras.Widget('https://vlibras.gov.br/app')}}catch(e){{}}}});</script>"""
 
@@ -111,3 +112,13 @@ for cur, out, title, desc, js in PAGES:
     html_ = f"{head}\n<body class=\"p-{cur}\">\n{header(cur)}\n{body}\n{FOOTER}\n{scripts}</body>\n</html>\n"
     open(out, "w").write(html_)
     print("ok", out, len(html_))
+
+# service worker com lista de pré-cache e versão pelo conteúdo
+import hashlib, os, json
+files = [p for _, p, *_ in PAGES] + ["manifest.webmanifest", "assets/style.css", "assets/og.png"]
+for d_ in ["assets/js", "assets/fonts", "assets/icons", "assets/covers"]:
+    files += sorted(f"{d_}/{f}" for f in os.listdir(d_))
+h = hashlib.sha1()
+for f in files: h.update(open(f, "rb").read())
+open("sw.js", "w").write(open("sw.tpl.js").read().replace("{{VER}}", h.hexdigest()[:10]).replace("{{FILES}}", json.dumps(files)))
+print("ok sw.js", len(files), "files")
