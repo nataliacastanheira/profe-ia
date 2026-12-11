@@ -98,7 +98,7 @@ FOOTER = f"""<footer>
 HEAD = open("partials/head.html").read()
 PAGES = [
   ("index", "index.html", "PROFE.IA · Espanhol, emoções e Inteligência Artificial", "Repositório educacional aberto com guias didáticas, cadernos do professor, manuais, prompts e jogos para ensinar e aprender espanhol com Inteligência Artificial, cuidado emocional e interculturalidade.", ["palavras.js", "jogos.js", "jogos2.js"]),
-  ("laboratorio", "laboratorio.html", "Laboratório · PROFE.IA", "Termómetro de emociones, lectura guiada y grabadora segura, mi emocionario, define con tus palabras, un idioma muchas voces y el mapa de las emociones.", ["voces.js", "mapa-geo.js", "mapa.js", "lab.js"]),
+  ("laboratorio", "laboratorio.html", "Laboratório · PROFE.IA", "Termómetro de emociones, lectura guiada y grabadora segura, mi emocionario, define con tus palabras, un idioma muchas voces, el mapa de las emociones y expresiones y el chat de jergas.", ["voces.js", "mapa-geo.js", "mapa.js", "lab.js", "chat.js"]),
   ("fundamentos", "fundamentos.html", "Fundamentos · PROFE.IA", "Os fundamentos teóricos do PROFE.IA: filtro afetivo, emoções relacionais e tradução, ligados a cada guia, jogo e atividade.", []),
   ("uso-de-ia", "uso-de-ia.html", "Declaração de uso de IA · PROFE.IA", "Como ferramentas de Inteligência Artificial foram usadas na produção do PROFE.IA.", []),
 ]

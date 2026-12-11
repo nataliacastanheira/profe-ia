@@ -118,13 +118,54 @@
       ['morango e pessoa esnobe', ['mx'], 'En México, «ser fresa» es ser patricinha/mauricinho.'],
       ['morango (mas se diz «frutilla»)', ['ar', 'uy', 'py', 'cl', 'bo', 'ec'], 'En el Cono Sur y en parte de los Andes, la fruta es «frutilla».'],
       ['morango', ['*'], 'Solo la fruta.']]},
+    saludo: {g: 'jerga', t: '¿Qué onda?', q: '¿Cómo se saluda entre amigos («e aí?»)?', v: [
+      ['¿Qué pasa, tío? / ¿Qué tal?', ['es'], 'Coloquial en España.'],
+      ['¿Qué onda?', ['mx', 'gt', 'hn', 'sv', 'cl'], 'México, Centroamérica y también Chile.'],
+      ['¿Qué bolá?', ['cu'], 'El saludo típico de Cuba.'],
+      ['¿Quiubo? / ¿Qué más?', ['co'], 'Colombia. «¿Quiubo?» viene de «¿qué hubo?».'],
+      ['¿Qué más, chamo?', ['ve'], 'Venezuela.'],
+      ['¿Qué fue?', ['pe'], 'Coloquial en Perú.'],
+      ['¿Diay, mae?', ['cr'], 'Costa Rica. «Diay» es una muletilla muy tica.'],
+      ['¿Qué lo que?', ['do'], 'República Dominicana; en el chat, «klk».'],
+      ['¿Qué es la que hay?', ['pr'], 'Puerto Rico.'],
+      ['¿Todo bien? / ¿Qué hacés?', ['ar', 'uy'], 'Río de la Plata, con voseo.'],
+      ['¿Qué tal? / ¿Cómo estás?', ['*'], 'Las formas generales.']]},
+    amigo: {g: 'jerga', t: 'Amigo, colega', q: '¿Cómo se dice «mano / brother»?', v: [
+      ['tío, tía / colega', ['es'], 'España: «¿Qué pasa, tía?».'],
+      ['güey / carnal', ['mx'], 'México. En el chat, «wey».'],
+      ['asere', ['cu'], 'Cuba: «¿Qué bolá, asere?».'],
+      ['parce / parcero', ['co'], 'Colombia, sobre todo Medellín.'],
+      ['pana', ['ve', 'pr', 'ec'], 'Venezuela, Puerto Rico y Ecuador.'],
+      ['pata / causa', ['pe'], 'Perú: «mi pata» = meu parceiro.'],
+      ['mae', ['cr'], 'Costa Rica, para chicos y chicas.'],
+      ['fren', ['pa'], 'Panamá, del inglés «friend».'],
+      ['cumpa', ['bo'], 'Bolivia, de «compadre / compañero».'],
+      ['amigo, amiga / compa', ['*'], 'Las formas generales.']]},
+    yamismo: {g: 'jerga', t: 'Ahora mismo', q: '¿Cómo se dice «agora mesmo / rapidinho»?', v: [
+      ['ahorita', ['mx'], '¡Ojo! En México «ahorita» puede ser ahora… o más tarde.'],
+      ['al tiro', ['cl'], 'Chile: «vuelvo al tiro».'],
+      ['al toque', ['pe', 'ar', 'uy'], 'Perú y Río de la Plata.'],
+      ['ya mismo', ['co', 'ec'], '¡Ojo! En Ecuador «ya mismo» suele ser «daqui a pouco».'],
+      ['ahora mismo / enseguida', ['*'], 'Las formas generales.']]},
+    chisme: {g: 'jerga', t: 'Fofoca', q: '¿Cómo se dice «fofoca / fofocar»?', v: [
+      ['cotilleo / cotillear', ['es'], 'España.'],
+      ['copucha / copuchar', ['cl'], 'Chile.'],
+      ['chusmerío / chusmear', ['ar', 'uy'], 'Río de la Plata.'],
+      ['bochinche', ['pr', 'do'], 'Caribe: chisme, alboroto.'],
+      ['chisme / chismear', ['*'], 'La forma general. «Chismoso/a» = fofoqueiro/a.']]},
     compartidas: {g: 'comp', t: 'Compartidas', q: 'Fraseologías que se entienden en todo el mundo hispánico', v: [
       ['Compartidas por los 21 países', ['*'], 'Estas expresiones son de uso general. Muchas tienen equivalente directo en portugués: ¡aprovecha la cercanía, pero confirma siempre!']],
       x: [['meter la pata', 'pisar na bola, dar um fora'], ['tomar el pelo', 'tirar sarro, zoar'], ['estar en las nubes', 'estar no mundo da lua'], ['ponerse las pilas', 'se ligar, se esforçar'], ['costar un ojo de la cara', 'custar os olhos da cara'], ['echar una mano', 'dar uma mão'], ['no tener pelos en la lengua', 'não ter papas na língua'], ['ser pan comido', 'ser moleza'], ['dar en el clavo', 'acertar na mosca'], ['estar hasta las narices', 'estar por aqui (de saco cheio)']]},
+    abrev: {g: 'comp', t: 'Abreviaturas del chat', q: 'Así se escribe en el chat (en casi todos los países)', v: [
+      ['Compartidas por los 21 países', ['*'], 'Las abreviaturas viajan por internet y se usan en todo el mundo hispánico.']],
+      x: [['jajaja / jsjs', 'kkkk / rsrs'], ['xd', 'risada (carinha)'], ['q / k', 'que'], ['xq / pq', 'por qué / porque'], ['tqm', 'te quiero mucho'], ['ntp', 'no te preocupes'], ['xfa / porfa', 'por favor'], ['bn / tmb', 'bien / también'], ['dnd', 'dónde'], ['finde', 'fin de semana']]},
+    anglic: {g: 'comp', t: 'Internet y anglicismos', q: 'Palabras de internet que vinieron del inglés', v: [
+      ['Compartidas por los 21 países', ['*'], 'Muchas tienen alternativa en español: ¡compáralas!']],
+      x: [['crush', 'amor platónico'], ['stalkear', 'fuçar o perfil (cotillear, chusmear)'], ['cringe', 'vergonha alheia (vergüenza ajena)'], ['spoiler / spoilear', 'contar el final'], ['random', 'aleatorio, sin sentido'], ['mood', 'estado de ánimo'], ['shippear', 'torcer por um casal'], ['hater', 'quien critica todo'], ['dar like / likear', 'curtir (dar «me gusta»)'], ['bro', 'hermano, amigo']]},
   });
   Object.values(C).forEach(c => { const used = c.v.flatMap(v => v[1]).filter(k => k !== '*'); c.v.forEach(v => { if (v[1].includes('*')) v[1] = ALL.filter(k => !used.includes(k)); }); });
   const TABS = {sent: 'Sentimientos', expr: 'Expresiones y fraseologías'};
-  const GRP = {sent: '', idea: 'Misma idea, distintas expresiones', sentido: 'Misma palabra, distinto significado', comp: 'Compartidas'};
+  const GRP = {sent: '', idea: 'Misma idea, distintas expresiones', sentido: 'Misma palabra, distinto significado', jerga: 'Jergas y saludos', comp: 'Compartidas: frases, chat e internet'};
   const inTab = (c, t) => t === 'sent' ? c.g === 'sent' : c.g !== 'sent';
   const PAL = ['#C8462C', '#1F6B7A', '#E0A23A', '#7A3E8E', '#2E7356', '#D94F7A', '#1F5E8C', '#9A6510', '#3E8E7A', '#B5562F', '#6B6F80'];
   let tab = 'sent', cur = 'verguenza', sel = null;
