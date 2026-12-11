@@ -1,5 +1,5 @@
 /* PROFE.IA · "Un idioma, muchas voces" — roteiros originais (CC BY-NC-SA 4.0).
-   Áudios: voz sintética gerada por IA (Microsoft Azure AI Speech). Não são falantes nativos. */
+   Áudios: voz sintética gerada por IA (vozes neurais Microsoft, geradas no SpeechGen). Não são falantes nativos. */
 window.VOCES = [
   {id: 'es', pais: 'España', ciudad: 'Madrid', loc: 'es-ES', voz: 'es-ES-ElviraNeural', nome: 'Lucía',
    texto: '¡Hola! Soy Lucía y vivo en Madrid. Os cuento lo que me pasó el lunes. Teníamos que presentar un trabajo en clase de inglés y yo estaba de los nervios. Cuando empecé a hablar, se me olvidó todo. ¡Qué corte me dio! Me puse roja como un tomate. Después, mi amiga Carla me dijo: «Tranquila, tía, a todos nos pasa». Eso me alivió muchísimo. Por la tarde estaba un poco de bajón, pero mi hermano me invitó a un helado y se me pasó. Y al final, ¡flipé! La profe me puso buena nota porque le gustó mucho el contenido. Ahora pienso que equivocarse no es tan grave. ¿Y vosotros? ¿Qué os da corte a vosotros?',

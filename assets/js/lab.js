@@ -302,7 +302,7 @@
       vz.querySelector('.voz-body').innerHTML = `
         <div class="voz-head"><div><span class="eyebrow">${esc(p.ciudad)} · ${esc(p.pais)}</span><h3 lang="es">${esc(p.nome)} nos cuenta…</h3></div>
           ${has ? `<audio controls preload="none" src="${src}"></audio>` : `<button type="button" class="btn" style="--c:var(--teal)" data-tts>🔊 Escuchar <small>(voz provisória do navegador)</small></button>`}</div>
-        <p class="ai-tag">🤖 ${has ? `Voz sintética gerada por IA (Microsoft Azure AI Speech, variante ${esc(p.loc)}). Não é uma pessoa nativa: o sotaque é uma aproximação.` : 'Áudio da variante em preparação. Por enquanto, a voz é a do seu navegador e pode não ter o sotaque deste país.'}</p>
+        <p class="ai-tag">🤖 ${has ? `Voz sintética gerada por IA (vozes neurais Microsoft via SpeechGen, variante ${esc(p.loc)}). Não é uma pessoa nativa: o sotaque é uma aproximação.` : 'Áudio da variante em preparação. Por enquanto, a voz é a do seu navegador e pode não ter o sotaque deste país.'}</p>
         <details class="tr"><summary>Ver transcripción</summary><p lang="es">${esc(p.texto)}</p></details>
         <div class="glosa" lang="es">${p.glosa.map(([a, b]) => `<span><b>${esc(a)}</b> = <span lang="pt-BR">${esc(b)}</span></span>`).join('')}</div>
         <div class="vq" lang="es">${p.q.map((q, k) => `<div class="vqi"><p><b>${k + 1}.</b> ${esc(q[0])}</p><div class="row" style="justify-content:flex-start">${[...q[1]].sort(() => Math.random() - .5).map(o => `<button type="button" class="opt sm" data-ok="${o === q[1][0]}">${esc(o)}</button>`).join('')}</div><p class="fbk" hidden>${esc(q[2])}</p></div>`).join('')}</div>`;
